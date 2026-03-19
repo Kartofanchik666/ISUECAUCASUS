@@ -1,0 +1,9 @@
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+lightgbm
+scipy
+joblib
+openpyxl  # для чтения Excel
