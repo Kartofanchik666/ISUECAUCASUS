@@ -5,26 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e33289ee-0627-4d67-b5be-dc92083c290b" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/pythonProject.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/config_caucasus.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/data.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/modules/anomaly_detection.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/modules/data_loader.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/modules/forecasting.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/modules/meter_manager.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/modules/normative_consumption.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/modules/optimization.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/modules/preprocessing.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/modules/report_exporter.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/modules/visualization.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/results.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/modules/visualization.py" beforeDir="false" afterPath="$PROJECT_DIR$/modules/visualization.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/class_Класс_квартира_жильцов_3_объектов_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/results/class_Класс_квартира_жильцов_3_объектов_1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/class_Класс_квартира_жильцов_4_объектов_2.png" beforeDir="false" afterPath="$PROJECT_DIR$/results/class_Класс_квартира_жильцов_4_объектов_2.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/class_Класс_магазин_жильцов_9_объектов_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/results/class_Класс_магазин_жильцов_9_объектов_1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/class_Класс_офис_жильцов_16_объектов_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/results/class_Класс_офис_жильцов_16_объектов_1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/monthly_report.xlsx" beforeDir="false" afterPath="$PROJECT_DIR$/results/monthly_report.xlsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

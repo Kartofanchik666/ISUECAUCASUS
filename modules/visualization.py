@@ -76,17 +76,15 @@ def plot_class_timeseries(df_class, title='Потребление по клас�
                           anomalies_col=None, normative_col=None, save=True, results_dir=None):
     """
     Строит график для всех объектов одного класса.
-    Легенда показывает полные адреса и характеристики объектов.
-    Для каждого объекта используется свой цвет из палитры.
+    Легенда размещается внизу, вне области графика, чтобы не перекрывать данные и заголовок.
     """
-    plt.figure(figsize=(14, 6))
+    # Увеличиваем высоту фигуры, чтобы легенда поместилась снизу
+    plt.figure(figsize=(14, 8))
     objects = df_class['object_id'].unique()
-    # Используем цветовую карту для разных объектов
     colors = plt.cm.tab10(np.linspace(0, 1, len(objects)))
 
     for idx, obj in enumerate(objects):
         obj_data = df_class[df_class['object_id'] == obj].sort_values('timestamp')
-        # Формируем описание объекта для легенды
         addr = obj_data['address'].iloc[0] if 'address' in obj_data.columns else 'адрес неизвестен'
         ptype = obj_data['premises_type'].iloc[0] if 'premises_type' in obj_data.columns else 'неизвестно'
         residents = obj_data['residents'].iloc[0] if 'residents' in obj_data.columns else '?'
@@ -102,7 +100,6 @@ def plot_class_timeseries(df_class, title='Потребление по клас�
         plt.plot(obj_data['timestamp'], obj_data[column], linewidth=0.8, color=colors[idx],
                  alpha=0.8, label=label)
 
-    # Нормативная зона
     if normative_col and normative_col in df_class.columns:
         norm_vals = df_class.groupby('timestamp')[normative_col].mean()
         timestamps = norm_vals.index
@@ -113,24 +110,26 @@ def plot_class_timeseries(df_class, title='Потребление по клас�
         plt.plot(timestamps, norm_vals, color='green', linestyle='--', linewidth=0.5,
                  label='Динамическая норма', alpha=0.8)
 
-    # Аномалии
     if anomalies_col and anomalies_col in df_class.columns:
         anom_data = df_class[df_class[anomalies_col] == True]
         plt.scatter(anom_data['timestamp'], anom_data[column], color='red', s=8,
                     label='Аномалии', zorder=5, alpha=0.9)
 
-    plt.title(title)
+    plt.title(title, pad=20)
     plt.xlabel('Время')
     plt.ylabel('кВт·ч')
-    plt.legend(loc='upper right', fontsize='small')
     plt.grid(True, alpha=0.3)
-    plt.tight_layout()
+
+    # Легенда внизу, разбитая на 2–3 колонки
+    plt.legend(loc='lower center', bbox_to_anchor=(0.5, -0.25), ncol=2, fontsize='small')
+    # Освобождаем место для легенды внизу
+    plt.subplots_adjust(bottom=0.2)
+
     if save and results_dir:
         os.makedirs(results_dir, exist_ok=True)
         safe_title = title.replace(' ', '_').replace(':', '').replace(',', '').replace('(', '').replace(')', '')
-        plt.savefig(os.path.join(results_dir, f'class_{safe_title}.png'), dpi=150)
+        plt.savefig(os.path.join(results_dir, f'class_{safe_title}.png'), dpi=150, bbox_inches='tight')
     plt.show()
-
 
 def plot_forecast_vs_actual(actual, forecast, timestamps, obj_desc, obj_id=None,
                             save=True, results_dir=None):
